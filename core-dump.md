@@ -1,12 +1,13 @@
-1. ulimit -c
-  ulimit -c unlimited
+1. 
+  `ulimit -c`
+  `ulimit -c unlimited`
 2.
-# cat /etc/sysctl.conf
-kernel.core_pattern = /var/core/%t-%e-%p-%c.core
-kernel.core_uses_pid = p
-# sysctl -p
-# ls /var/core
-1223267175-a.out-2B20-18446744073709551615.core
+`# cat /etc/sysctl.conf`
+`kernel.core_pattern = /var/core/%t-%e-%p-%c.core`
+`kernel.core_uses_pid = p`
+`# sysctl -p`
+`# ls /var/core`
+`1223267175-a.out-2B20-18446744073709551615.core`
 
 Naming of core dump files
        By  default, a core dump file is named core, but the /proc/sys/kernel/core_pattern file (since Linux 2.6 and 2.4.21) can be set to define a template that is
