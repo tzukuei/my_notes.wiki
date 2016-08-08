@@ -1,6 +1,7 @@
 1. 
-    `ulimit -c`
-    `ulimit -c unlimited`
+    ulimit -c
+    ulimit -c unlimited
+
 2.
     `# cat /etc/sysctl.conf`
     `kernel.core_pattern = /var/core/%t-%e-%p-%c.core`
