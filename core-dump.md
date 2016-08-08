@@ -1,9 +1,9 @@
 1. 
-  `ulimit -c`
-  `ulimit -c unlimited`
+    `ulimit -c`
+    `ulimit -c unlimited`
 2.
-`# cat /etc/sysctl.conf`
-`kernel.core_pattern = /var/core/%t-%e-%p-%c.core`
+    `# cat /etc/sysctl.conf`
+    `kernel.core_pattern = /var/core/%t-%e-%p-%c.core`
 `kernel.core_uses_pid = p`
 `# sysctl -p`
 `# ls /var/core`
