@@ -11,7 +11,6 @@ kernel.core_uses_pid = p
 Naming of core dump files
        By  default, a core dump file is named core, but the /proc/sys/kernel/core_pattern file (since Linux 2.6 and 2.4.21) can be set to define a template that is
        used to name core dump files.  The template can contain % specifiers which are substituted by the following values when a core file is created:
-
            %%  a single % character
            %p  PID of dumped process
            %u  (numeric) real UID of dumped process
@@ -22,4 +21,11 @@ Naming of core dump files
            %e  executable filename (without path prefix)
            %c  core file size soft resource limit of crashing process (since Linux 2.6.24)
 
-3. 
+3. core pattern helper
+# cat /etc/sysctl.conf
+kernel.core_pattern = |/usr/local/sbin/core_helper %t %e %p %c
+kernel.core_uses_pid = 0
+# sysctl -p
+# cat /usr/local/sbin/core_helper
+#!/bin/sh
+exec gzip - > /var/core/$1-$2-$3-$4.core.gz
